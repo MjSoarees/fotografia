@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IsaCapture | Fotografia & Memórias Afetuosas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Efeitos dinâmicos de transição e zoom suaves */
+        .img-hover-zoom {
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+        }
+        .img-hover-zoom:hover {
+            transform: scale(1.03);
+            filter: brightness(1.03);
+        }
+        
+        /* Força todas as imagens a ficarem em formato vertical (retrato) */
+        .foto-vertical {
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Animação suave de entrada */
+        .pagina {
+            animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(12px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Suavização de rolagem */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-[#FBF9F5] text-[#4A4238] flex flex-col min-h-screen selection:bg-[#D4A373]/30">
+
+    <header class="bg-[#FBF9F5]/90 backdrop-blur-md sticky top-0 z-50 border-b border-[#EFECE6] transition-all">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center space-x-2.5 cursor-pointer group" onclick="mudarPagina('inicio')">
+                <img src="logo.png" alt="IsaCapture Logo" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform">
+            </div>
+            <nav class="space-x-8 hidden md:flex items-center text-sm font-medium">
+                <button onclick="mudarPagina('inicio')" class="hover:text-[#8C6D53] transition-colors">Home</button>
+                <button onclick="mudarPagina('sobre')" class="hover:text-[#8C6D53] transition-colors">Sobre</button>
+                <button onclick="mudarPagina('portfolio')" class="hover:text-[#8C6D53] transition-colors">Portfólio</button>
+                <button onclick="mudarPagina('depoimentos')" class="hover:text-[#8C6D53] transition-colors">Depoimentos</button>
+                <button onclick="mudarPagina('agendamento')" class="hover:text-[#8C6D53] transition-colors">Agendar</button>
+                <button onclick="mudarPagina('login')" id="btn-login-nav" class="bg-[#8C6D53] text-white px-5 py-2.5 rounded-full hover:bg-[#725741] transition-all shadow-sm hover:shadow-md transform hover:-translate-y-0.5">Área do Cliente</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-6 py-12 w-full space-y-24">
+
+        <section id="inicio" class="pagina space-y-24 relative overflow-hidden rounded-3xl p-6 md:p-12 border border-[#EFECE6] bg-[#F7F4EE]/60">
+            
+            <div class="absolute -top-12 -right-12 w-[450px] h-[450px] pointer-events-none select-none opacity-10 text-[#8C6D53]">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                    <path d="M43.3,-58.5C54.4,-48.9,61.1,-34.5,65.6,-19.1C70.2,-3.7,72.6,12.7,68,26.4C63.4,40.1,51.7,51.2,38.3,58.3C24.8,65.5,9.5,68.7,-4.8,75C-19.1,81.4,-32.4,90.8,-42.6,87.6C-52.9,84.4,-60.1,68.6,-66.6,53.4C-73.1,38.1,-78.9,23.3,-79.8,7.7C-80.6,-7.8,-76.5,-24.1,-67.5,-36.8C-58.5,-49.5,-44.5,-58.6,-30.9,-67C-17.3,-75.4,-4.1,-83.1,8.3,-84.6C20.6,-86.1,32.2,-81.4,43.3,-58.5Z" transform="translate(100 100)" />
+                </svg>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center min-h-[65vh] relative z-10">
+                <div class="space-y-6">
+                    <div class="inline-block bg-[#EFEBE3] px-4 py-1.5 rounded-full text-xs font-semibold text-[#8C6D53] tracking-widest uppercase">
+                        ✨ Estúdio Fotográfico & Memórias
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-serif font-bold tracking-tight text-[#3D332A] leading-[1.1]">
+                        Capturando <br>Momentos <br>Eternos
+                    </h1>
+                    <p class="text-[#6B5E52] text-lg max-w-md font-light leading-relaxed">
+                        Um estúdio de fotografia dedicado a contar histórias através da arte e da nostalgia, capturando a essência de quem você é com um olhar vintage único.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="mudarPagina('agendamento')" class="bg-[#8C6D53] text-white px-7 py-3.5 rounded-full font-medium hover:bg-[#725741] transition-all shadow-sm hover:shadow-md transform hover:-translate-y-0.5">
+                            Agendar Sessão
+                        </button>
+                        <button onclick="mudarPagina('portfolio')" class="border border-[#8C6D53] text-[#8C6D53] px-7 py-3.5 rounded-full font-medium hover:bg-[#8C6D53] hover:text-white transition-all">
+                            Ver Portfólio
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[#FBF9F5] p-4 rounded-3xl shadow-sm border border-[#E9E3D8] overflow-hidden group max-w-sm mx-auto w-full">
+                    <div class="bg-[#E2D9CD] rounded-2xl overflow-hidden flex items-center justify-center relative">
+                        <img src="camera.jpg" alt="Foto Destaque Vertical" class="foto-vertical img-hover-zoom">
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-16 pt-16 border-t border-[#EFECE6] relative z-10">
+                <div class="text-center max-w-xl mx-auto space-y-3">
+                    <h2 class="text-4xl font-serif font-bold text-[#3D332A]">Últimas Histórias</h2>
+                    <div class="w-16 h-0.5 bg-[#8C6D53] mx-auto"></div>
+                    <p class="text-[#6B5E52] text-sm">Muito além de cliques: por trás de cada imagem existe um sentimento único guardado.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-[#FBF9F5] p-8 md:p-10 rounded-3xl shadow-sm border border-[#EFECE6] transition-all duration-300 hover:shadow-md">
+                    <div class="bg-[#E2D9CD] rounded-2xl overflow-hidden flex items-center justify-center border border-[#EFECE6] max-w-sm mx-auto w-full">
+                        <img src="paisagem hurbana.jpg" alt="O Olhar no Tempo" class="foto-vertical img-hover-zoom">
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-3xl font-serif font-bold text-[#3D332A]">O Olhar no Tempo</h3>
+                        <p class="text-[#6B5E52] font-light leading-relaxed text-sm">
+                            Esta sessão captura a essência da nostalgia urbana. Através de lentes clássicas e um olhar atento aos detalhes minuciosos, transformamos o cotidiano em uma narrativa visual digna de um editorial de jornal de época. Cada sombra e cada textura contam uma parte da nossa jornada.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-[#FBF9F5] p-8 md:p-10 rounded-3xl shadow-sm border border-[#EFECE6] transition-all duration-300 hover:shadow-md">
+                    <div class="space-y-4 order-2 md:order-1">
+                        <h3 class="text-3xl font-serif font-bold text-[#3D332A]">Crônicas do Coração</h3>
+                        <p class="text-[#6B5E52] font-light leading-relaxed text-sm">
+                            Em cada reencontro, uma nova história se revela. O estúdio IsaCapture dedica-se a imortalizar esses momentos de conexão profunda, onde o silêncio fala mais alto que as palavras e o grão da película adiciona uma camada de sonho à realidade palpável da emoção.
+                        </p>
+                    </div>
+                    <div class="bg-[#E2D9CD] rounded-2xl overflow-hidden flex items-center justify-center border border-[#EFECE6] max-w-sm mx-auto w-full order-1 md:order-2">
+                        <img src="casal.jpg" alt="Crônicas do Coração" class="foto-vertical img-hover-zoom">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-[#FBF9F5] p-8 md:p-10 rounded-3xl shadow-sm border border-[#EFECE6] transition-all duration-300 hover:shadow-md">
+                    <div class="bg-[#E2D9CD] rounded-2xl overflow-hidden flex items-center justify-center border border-[#EFECE6] max-w-sm mx-auto w-full">
+                        <img src="porto.jpg" alt="Memórias do Porto" class="foto-vertical img-hover-zoom">
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-3xl font-serif font-bold text-[#3D332A]">Memórias do Porto</h3>
+                        <p class="text-[#6B5E52] font-light leading-relaxed text-sm">
+                            As ruas empedradas e as fachadas seculares servem de cenário para esta exploração artística. Capturamos a simetria e a desordem poética da nossa cidade, mantendo fidelidade ao estilo jornalístico clássico que define a identidade visual da nossa boutique fotográfica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-12 pt-16 border-t border-[#EFECE6] relative z-10">
+                <div class="text-center max-w-xl mx-auto space-y-3">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#3D332A]">Experiências & Clubes</h2>
+                    <p class="text-[#6B5E52] text-sm">Escolha a melhor forma de viver a fotografia e eternizar suas memórias conosco.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-[#FBF9F5] p-8 rounded-3xl border border-[#E9E3D8] shadow-sm space-y-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="space-y-4">
+                            <span class="text-xs uppercase tracking-wider font-bold text-[#8C6D53]">Ensaio Pontual</span>
+                            <h3 class="text-2xl font-serif font-bold text-[#3D332A]">Sessão Essencial</h3>
+                            <p class="text-sm text-[#6B5E52] font-light">Perfeito para retratos individuais, gestantes ou casais que desejam congelar um momento especial.</p>
+                            <p class="text-3xl font-serif font-bold text-[#3D332A] pt-2">R$ 350</p>
+                        </div>
+                        <button onclick="mudarPagina('agendamento')" class="w-full bg-[#EFECE6] text-[#4A4238] py-3 rounded-xl font-medium hover:bg-[#8C6D53] hover:text-white transition-all">Escolher Este</button>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl border-2 border-[#8C6D53] shadow-md space-y-6 flex flex-col justify-between relative transform md:-translate-y-2">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#8C6D53] text-white text-[10px] uppercase font-bold tracking-widest px-3 py-1 rounded-full">Mais Escolhido</div>
+                        <div class="space-y-4">
+                            <span class="text-xs uppercase tracking-wider font-bold text-[#8C6D53]">Clube Anual</span>
+                            <h3 class="text-2xl font-serif font-bold text-[#3D332A]">Clube Vintage</h3>
+                            <p class="text-sm text-[#6B5E52] font-light">Assinatura anual com 2 ensaios inclusos por ano, acesso antecipado a galerias e descontos em Fine Art.</p>
+                            <p class="text-3xl font-serif font-bold text-[#3D332A] pt-2">R$ 89<span class="text-xs text-[#6B5E52] font-normal">/mês</span></p>
+                        </div>
+                        <button onclick="mudarPagina('agendamento')" class="w-full bg-[#8C6D53] text-white py-3 rounded-xl font-medium hover:bg-[#725741] transition-all shadow-sm">Assinar Clube</button>
+                    </div>
+
+                    <div class="bg-[#FBF9F5] p-8 rounded-3xl border border-[#E9E3D8] shadow-sm space-y-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="space-y-4">
+                            <span class="text-xs uppercase tracking-wider font-bold text-[#8C6D53]">Família & Afeto</span>
+                            <h3 class="text-2xl font-serif font-bold text-[#3D332A]">Ensaio Lifestyle</h3>
+                            <p class="text-sm text-[#6B5E52] font-light">Sessão estendida no conforto da sua casa ou ambiente externo favorito com toda a família reunida.</p>
+                            <p class="text-3xl font-serif font-bold text-[#3D332A] pt-2">R$ 590</p>
+                        </div>
+                        <button onclick="mudarPagina('agendamento')" class="w-full bg-[#EFECE6] text-[#4A4238] py-3 rounded-xl font-medium hover:bg-[#8C6D53] hover:text-white transition-all">Escolher Este</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8 pt-16 border-t border-[#EFECE6] relative z-10 max-w-3xl mx-auto">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-serif font-bold text-[#3D332A]">Perguntas Frequentes</h2>
+                    <p class="text-[#6B5E52] text-sm">Tudo o que você precisa saber antes da sua sessão.</p>
+                </div>
+                <div class="space-y-4">
+                    <details class="bg-white p-6 rounded-2xl border border-[#EFECE6] cursor-pointer group">
+                        <summary class="font-serif font-bold text-[#3D332A] flex justify-between items-center">
+                            Como funciona a entrega das fotos editadas?
+                            <span class="text-[#8C6D53] group-open:rotate-180 transition-transform">↓</span>
+                        </summary>
+                        <p class="text-sm text-[#6B5E52] font-light mt-3 leading-relaxed">As fotos são disponibilizadas em uma galeria digital privativa com alta resolução em até 10 dias úteis após a sessão, prontas para download ou impressão em Fine Art.</p>
+                    </details>
+                    <details class="bg-white p-6 rounded-2xl border border-[#EFECE6] cursor-pointer group">
+                        <summary class="font-serif font-bold text-[#3D332A] flex justify-between items-center">
+                            Posso escolher o local do ensaio externo?
+                            <span class="text-[#8C6D53] group-open:rotate-180 transition-transform">↓</span>
+                        </summary>
+                        <p class="text-sm text-[#6B5E52] font-light mt-3 leading-relaxed">Sim! Adoramos locações que tenham significado para você (parques, praias, cafés ou até a sua própria casa). Também podemos sugerir locais com a nossa estética vintage.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="pagina hidden space-y-20">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-4xl font-serif font-bold text-[#3D332A]">Sobre a IsaCapture</h2>
+                <p class="text-[#6B5E52]">Conheça a mente por trás das lentes e a filosofia do nosso estúdio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-[#EFECE6]">
+                <div class="bg-[#F4EFE6] rounded-2xl overflow-hidden flex items-center justify-center border border-[#EFECE6] max-w-sm mx-auto w-full">
+                    <img src="modelo1.jpg" alt="Foto da Isa" class="foto-vertical img-hover-zoom">
+                </div>
+                <div class="space-y-4">
+                    <span class="text-xs uppercase tracking-widest text-[#8C6D53] font-semibold bg-[#F4EFE6] px-3 py-1 rounded-full">Fundadora & Fotógrafa</span>
+                    <h3 class="text-3xl font-serif font-bold text-[#3D332A]">Um olhar sensível pelo mundo</h3>
+                    <p class="text-[#6B5E52] font-light leading-relaxed text-sm">
+                        Fotógrafa apaixonada por capturar a beleza discreta das coisas cotidianas. Acredita que a verdadeira estética reside na naturalidade dos gestos, na luz suave e na preservação da memória afetiva de cada cliente. Cada sessão é conduzida com empatia, transformando o momento em uma experiência acolhedora e memorável.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-[#EFECE6]">
+                <div class="space-y-4 order-2 md:order-1">
+                    <span class="text-xs uppercase tracking-widest text-[#8C6D53] font-semibold bg-[#F4EFE6] px-3 py-1 rounded-full">Filosofia</span>
+                    <h3 class="text-3xl font-serif font-bold text-[#3D332A]">Poesia entre o tempo e o olhar</h3>
+                    <p class="text-[#6B5E52] font-light leading-relaxed text-sm">
+                        Na IsaCapture, acreditamos que cada fotografia é uma conversa entre o tempo e o olhar. Unimos a precisão técnica de um estúdio vintage à sensibilidade artesanal, focando em contar histórias que transcendem o tempo.
+                    </p>
+                    <p class="text-[#6B5E52] font-light leading-relaxed text-sm">
+                        Capturar não é apenas ver; é preservar a essência da emoção em cada detalhe. Nossa abordagem editorial busca a simetria clássica e a textura das memórias impressas, trazendo para o presente a nostalgia de épocas douradas através de composições orgânicas e tons terrosos.
+                    </p>
+                </div>
+                <div class="bg-[#F4EFE6] rounded-2xl overflow-hidden flex items-center justify-center border border-[#EFECE6] max-w-sm mx-auto w-full order-1 md:order-2">
+                    <img src="modelo2.jpg" alt="Estúdio IsaCapture" class="foto-vertical img-hover-zoom">
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="pagina hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-4xl font-serif font-bold text-[#3D332A]">Portfólio</h2>
+                <p class="text-[#6B5E52]">Trechos de histórias reais contadas através de lentes e sentimentos.</p>
+            </div>
+            <div class="flex justify-center flex-wrap gap-2 pb-4">
+                <button class="px-5 py-2 bg-[#8C6D53] text-white rounded-full text-sm font-medium transition-all shadow-sm">Todos</button>
+                <button class="px-5 py-2 bg-[#F4EFE6] text-[#6B5E52] rounded-full text-sm font-medium hover:bg-[#EAE2D5] transition">Retratos</button>
+                <button class="px-5 py-2 bg-[#F4EFE6] text-[#6B5E52] rounded-full text-sm font-medium hover:bg-[#EAE2D5] transition">Externos</button>
+                <button class="px-5 py-2 bg-[#F4EFE6] text-[#6B5E52] rounded-full text-sm font-medium hover:bg-[#EAE2D5] transition">Afetuosos</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="bg-[#F4EFE6] rounded-3xl overflow-hidden flex items-center justify-center border border-[#EFECE6] shadow-sm">
+                    <img src="por1.jpg" alt="Ensaio 01" class="foto-vertical img-hover-zoom">
+                </div>
+                <div class="bg-[#F4EFE6] rounded-3xl overflow-hidden flex items-center justify-center border border-[#EFECE6] shadow-sm">
+                    <img src="por2.avif" alt="Ensaio 02" class="foto-vertical img-hover-zoom">
+                </div>
+                <div class="bg-[#F4EFE6] rounded-3xl overflow-hidden flex items-center justify-center border border-[#EFECE6] shadow-sm">
+                    <img src="por3.jpg" alt="Ensaio 03" class="foto-vertical img-hover-zoom">
+                </div>
+                <div class="bg-[#F4EFE6] rounded-3xl overflow-hidden flex items-center justify-center border border-[#EFECE6] shadow-sm">
+                    <img src="por4.jpg" alt="Ensaio 04" class="foto-vertical img-hover-zoom">
+                </div>
+                <div class="bg-[#F4EFE6] rounded-3xl overflow-hidden flex items-center justify-center border border-[#EFECE6] shadow-sm">
+                    <img src="por5.jpg" alt="Ensaio 05" class="foto-vertical img-hover-zoom">
+                </div>
+                <div class="bg-[#F4EFE6] rounded-3xl overflow-hidden flex items-center justify-center border border-[#EFECE6] shadow-sm">
+                    <img src="por6.jpg" alt="Ensaio 06" class="foto-vertical img-hover-zoom">
+                </div>
+            </div>
+        </section>
+
+        <section id="depoimentos" class="pagina hidden space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-4xl font-serif font-bold text-[#3D332A]">Amor em Palavras</h2>
+                <p class="text-[#6B5E52]">O carinho de quem já viveu a experiência IsaCapture.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-[#EFECE6] space-y-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <p class="text-[#8C6D53] tracking-widest text-sm">★★★★★</p>
+                    <p class="text-[#6B5E52] italic font-light leading-relaxed">"Foi a experiência mais leve e natural que já tive em frente a uma câmera. As fotos parecem pinturas de tão lindas!"</p>
+                    <p class="text-sm font-semibold text-[#3D332A]">— Helena Bernardes</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-[#EFECE6] space-y-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <p class="text-[#8C6D53] tracking-widest text-sm">★★★★★</p>
+                    <p class="text-[#6B5E52] italic font-light leading-relaxed">"A estética e o cuidado com os detalhes me conquistaram. O resultado superou todas as minhas expectativas."</p>
+                    <p class="text-sm font-semibold text-[#3D332A]">— Beatriz Vasconcelos</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-[#EFECE6] space-y-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <p class="text-[#8C6D53] tracking-widest text-sm">★★★★★</p>
+                    <p class="text-[#6B5E52] italic font-light leading-relaxed">"Sensibilidade pura! Conseguiu capturar a essência da nossa família de um jeito único e eterno."</p>
+                    <p class="text-sm font-semibold text-[#3D332A]">— Lucas & Clara</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="agendamento" class="pagina hidden max-w-lg mx-auto space-y-8">
+            <div class="text-center space-y-3">
+                <h2 class="text-4xl font-serif font-bold text-[#3D332A]">Agende sua Sessão</h2>
+                <p class="text-[#6B5E52]">Dê o primeiro passo para eternizar o seu momento especial.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Solicitação enviada com carinho! Entraremos em contato em breve.');" class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-[#EFECE6] space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-[#4A4238] mb-2">Seu Nome</label>
+                    <input type="text" placeholder="Como podemos te chamar?" required class="w-full px-4 py-3.5 bg-[#FBF9F5] border border-[#E5E0D5] rounded-2xl focus:outline-none focus:border-[#8C6D53] transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-[#4A4238] mb-2">E-mail ou Telefone</label>
+                    <input type="text" placeholder="seu@email.com / (00) 00000-0000" required class="w-full px-4 py-3.5 bg-[#FBF9F5] border border-[#E5E0D5] rounded-2xl focus:outline-none focus:border-[#8C6D53] transition-colors">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-[#4A4238] mb-2">Tipo de Ensaio</label>
+                    <select class="w-full px-4 py-3.5 bg-[#FBF9F5] border border-[#E5E0D5] rounded-2xl focus:outline-none focus:border-[#8C6D53] transition-colors">
+                        <option>Ensaio Retrato Individual (R$ 350)</option>
+                        <option>Clube Vintage Mensal (R$ 89)</option>
+                        <option>Ensaio Lifestyle Família (R$ 590)</option>
+                        <option>Outros Momentos</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-[#4A4238] mb-2">Data Desejada</label>
+                    <input type="date" class="w-full px-4 py-3.5 bg-[#FBF9F5] border border-[#E5E0D5] rounded-2xl focus:outline-none focus:border-[#8C6D53] transition-colors">
+                </div>
+                <button type="submit" class="w-full bg-[#8C6D53] text-white py-4 rounded-2xl font-medium hover:bg-[#725741] transition-all shadow-sm hover:shadow">Enviar Solicitação</button>
+            </form>
+        </section>
+
+        <section id="login" class="pagina hidden max-w-md mx-auto space-y-8">
+            <div class="text-center space-y-3">
+                <h2 class="text-4xl font-serif font-bold text-[#3D332A]">Área do Cliente</h2>
+                <p class="text-[#6B5E52]">Acesse para acompanhar seus agendamentos, compras e assinaturas.</p>
+            </div>
+            <form onsubmit="fazerLogin(event)" class="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-[#EFECE6] space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-[#4A4238] mb-2">E-mail de Acesso</label>
+                    <input type="email" id="login-email" placeholder="seu@email.com" required class="w-full px-4 py-3.5 bg-[#FBF9F5] border border-[#E5E0D5] rounded-2xl focus:outline-none focus:border-[#8C6D53]">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-[#4A4238] mb-2">Senha</label>
+                    <input type="password" placeholder="••••••••" required class="w-full px-4 py-3.5 bg-[#FBF9F5] border border-[#E5E0D5] rounded-2xl focus:outline-none focus:border-[#8C6D53]">
+                </div>
+                <button type="submit" class="w-full bg-[#8C6D53] text-white py-4 rounded-2xl font-medium hover:bg-[#725741] transition-all shadow-sm">Entrar na Conta</button>
+            </form>
+        </section>
+
+        <section id="painel" class="pagina hidden space-y-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-8 rounded-3xl border border-[#EFECE6] shadow-sm gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-[#8C6D53] font-semibold bg-[#F4EFE6] px-3 py-1 rounded-full">Painel do Cliente</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-[#3D332A] mt-2">Olá, <span id="nome-usuario-painel">Cliente</span>!</h2>
+                </div>
+                <button onclick="fazerLogout()" class="text-sm border border-[#8C6D53] text-[#8C6D53] px-5 py-2.5 rounded-2xl hover:bg-[#8C6D53] hover:text-white transition">Sair da Conta</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-[#EFECE6] space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif font-bold text-lg text-[#3D332A]">Meus Agendamentos</h3>
+                        <span class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></span>
+                    </div>
+                    <div class="bg-[#FBF9F5] p-5 rounded-2xl border border-[#EFECE6] space-y-1.5 text-sm">
+                        <p class="font-semibold text-[#3D332A]">Ensaio Externo / Lifestyle</p>
+                        <p class="text-[#6B5E52] text-xs">Data: 15 de Setembro, 2026</p>
+                        <p class="text-xs text-amber-600 font-medium pt-1">Status: Confirmado</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-[#EFECE6] space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif font-bold text-lg text-[#3D332A]">Minhas Assinaturas</h3>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    </div>
+                    <div class="bg-[#FBF9F5] p-5 rounded-2xl border border-[#EFECE6] space-y-1.5 text-sm">
+                        <p class="font-semibold text-[#3D332A]">Clube Vintage Digital (Anual)</p>
+                        <p class="text-[#6B5E52] text-xs">Acesso a presets e galerias exclusivas</p>
+                        <p class="text-xs text-emerald-600 font-medium pt-1">Status: Ativo</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-[#EFECE6] space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif font-bold text-lg text-[#3D332A]">Minhas Compras</h3>
+                        <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                    </div>
+                    <div class="bg-[#FBF9F5] p-5 rounded-2xl border border-[#EFECE6] space-y-1.5 text-sm">
+                        <p class="font-semibold text-[#3D332A]">Pacote 10 Fotos Impressas (Fine Art)</p>
+                        <p class="text-[#6B5E52] text-xs">Pedido #4829 • Pago</p>
+                        <p class="text-xs text-blue-600 font-medium pt-1">Status: Enviado pelos Correios</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#F4EFE6] border-t border-[#E9E3D8] pt-16 pb-8 mt-24 relative overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
+            <span class="text-7xl md:text-9xl font-serif font-bold tracking-widest text-[#8C6D53] opacity-[0.03] whitespace-nowrap">ISACAPTURE</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 space-y-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <img src="logo.png" alt="IsaCapture Logo" class="h-7 w-auto object-contain">
+                    </div>
+                    <p class="text-[#6B5E52] font-light text-xs leading-relaxed">
+                        Capturando histórias com elegância e paixão. Estúdio de fotografia dedicado a momentos exclusivos.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-[#3D332A]">Contato</h4>
+                    <p class="text-[#6B5E52] text-xs">contato@fotografia.com</p>
+                    <p class="text-[#6B5E52] text-xs">+351 912 345 678</p>
+                    <p class="text-[#6B5E52] text-xs">Lisboa, Portugal</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-[#3D332A]">Siga-nos</h4>
+                    <div class="flex space-x-3 pt-1">
+                        <span class="w-7 h-7 bg-[#8C6D53] text-white rounded-full flex items-center justify-center text-xs cursor-pointer hover:bg-[#725741] transition-transform hover:scale-110">ig</span>
+                        <span class="w-7 h-7 bg-[#8C6D53] text-white rounded-full flex items-center justify-center text-xs cursor-pointer hover:bg-[#725741] transition-transform hover:scale-110">fb</span>
+                        <span class="w-7 h-7 bg-[#8C6D53] text-white rounded-full flex items-center justify-center text-xs cursor-pointer hover:bg-[#725741] transition-transform hover:scale-110">pt</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-[#3D332A]">Newsletter</h4>
+                    <p class="text-[#6B5E52] text-xs font-light">Receba dicas de fotografia e novidades exclusivas diretamente no seu e-mail.</p>
+                    <p class="text-xs text-[#8C6D53] font-medium pt-1 hover:underline cursor-pointer">inscricoes@isacapture.com</p>
+                </div>
+            </div>
+
+            <div class="border-t border-[#E5E0D5] pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-[#8C6D53]">
+                <p>&copy; 2026 IsaCapture. Todos os direitos reservados.</p>
+                <p class="mt-2 sm:mt-0 font-light">Desenvolvido com paixão e estilo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function mudarPagina(idPagina) {
+            const paginas = document.querySelectorAll('.pagina');
+            paginas.forEach(p => p.classList.add('hidden'));
+            
+            const paginaAtiva = document.getElementById(idPagina);
+            paginaAtiva.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function fazerLogin(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('login-email').value;
+            const nomeUsuario = emailInput.split('@')[0];
+            const nomeFormatado = nomeUsuario.charAt(0).toUpperCase() + nomeUsuario.slice(1);
+
+            document.getElementById('nome-usuario-painel').innerText = nomeFormatado;
+            document.getElementById('btn-login-nav').innerText = 'Minha Conta';
+            
+            mudarPagina('painel');
+        }
+
+        function fazerLogout() {
+            document.getElementById('btn-login-nav').innerText = 'Área do Cliente';
+            mudarPagina('inicio');
+        }
+    </script>
+</body>
+</html>
